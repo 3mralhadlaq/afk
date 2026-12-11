@@ -1,0 +1,6 @@
+{
+  "name": "مبدّل زي العميل — L.S.B.D / I.A.A",
+  "description": "منصة تفاعلية لتبديل زي الشخصية بين L.S.B.D و I.A.A بدون خلفية مع استعراض جميع الجهات وتحريك الشخصية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
