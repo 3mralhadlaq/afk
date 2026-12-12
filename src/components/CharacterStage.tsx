@@ -77,7 +77,7 @@ export function CharacterStage({
           data-stage-control
           type="button"
           onClick={onResetPosition}
-          className="absolute top-2 left-2 z-20 flex cursor-pointer items-center gap-1.5 border border-[#c9a95c]/30 bg-[#0a1530]/90 px-3 py-1.5 text-xs font-semibold text-[#c9a95c] transition-colors hover:bg-[#c9a95c] hover:text-[#060b19]"
+          className="absolute top-2 left-2 z-20 flex cursor-pointer items-center gap-1.5 border border-[#f97316]/35 bg-[#0d0d12]/90 px-3 py-1.5 text-xs font-semibold text-[#f97316] transition-colors hover:bg-[#f97316] hover:text-[#050505]"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span>إعادة</span>
@@ -92,7 +92,7 @@ export function CharacterStage({
         }}
       >
         {isProcessing ? (
-          <div className="text-xs font-semibold text-[#c9a95c]">جاري تجهيز الشخصية...</div>
+          <div className="text-xs font-semibold text-[#f97316]">جاري تجهيز الشخصية...</div>
         ) : (
           <img
             src={activeSrc}

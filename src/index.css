@@ -10,8 +10,8 @@
   }
 
   body {
-    background-color: #060b19;
-    color: #e9edf7;
+    background-color: #050505;
+    color: #f4f4f5;
     overflow-x: hidden;
   }
 }
@@ -21,7 +21,7 @@
 }
 
 .checker-bg {
-  background-color: #0b1120;
+  background-color: #0a0a0c;
   background-image:
     linear-gradient(45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%),
     linear-gradient(-45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%),
@@ -32,13 +32,13 @@
 }
 
 .tactical-grid-bg {
-  background-color: #060b19;
+  background-color: #050505;
   background-image:
-    radial-gradient(850px 550px at 50% 44%, rgba(20, 41, 90, 0.72) 0%, transparent 72%),
+    radial-gradient(850px 550px at 50% 44%, rgba(249, 115, 22, 0.14) 0%, transparent 72%),
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 44px),
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 44px);
 }
 
 .studio-slate-bg {
-  background: radial-gradient(circle at 50% 40%, #1e293b 0%, #0f172a 58%, #060b19 100%);
+  background: radial-gradient(circle at 50% 40%, #1a1a1f 0%, #0d0d10 58%, #050505 100%);
 }

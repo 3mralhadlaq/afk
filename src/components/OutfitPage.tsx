@@ -9,7 +9,7 @@ interface OutfitPageProps {
 }
 
 export function OutfitPage({ processedUrls, isProcessing }: OutfitPageProps) {
-  const [outfitId, setOutfitId] = useState<OutfitId>('lsbd');
+  const [outfitId, setOutfitId] = useState<OutfitId>('iaa');
   const [angleIndex, setAngleIndex] = useState<number>(0);
   const [position, setPosition] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
 
@@ -61,7 +61,6 @@ export function OutfitPage({ processedUrls, isProcessing }: OutfitPageProps) {
 
         {/* Clean Essential Controls: L.S.B.D / I.A.A + Outfit Angles */}
         <div className="space-y-6 lg:col-span-5">
-          <h1 className="text-3xl font-black text-white sm:text-4xl">الزي</h1>
 
           {/* Primary Outfit Buttons: L.S.B.D & I.A.A */}
           <div className="grid grid-cols-2 gap-3">
@@ -70,8 +69,8 @@ export function OutfitPage({ processedUrls, isProcessing }: OutfitPageProps) {
               onClick={() => handleOutfitSwitch('lsbd')}
               className={`flex cursor-pointer items-center justify-center gap-2 border px-5 py-4 transition-colors ${
                 outfitId === 'lsbd'
-                  ? 'border-[#c9a95c] bg-[#c9a95c] text-[#060b19]'
-                  : 'border-[#c9a95c]/30 bg-[#0a1530] text-[#e9edf7] hover:border-[#c9a95c]/70 hover:bg-[#0e1d40]'
+                  ? 'border-[#f97316] bg-[#f97316] text-[#050505]'
+                  : 'border-[#f97316]/30 bg-[#0d0d12] text-[#f4f4f5] hover:border-[#f97316]/75 hover:bg-[#15151c]'
               }`}
             >
               <Shield className="h-4 w-4" />
@@ -83,8 +82,8 @@ export function OutfitPage({ processedUrls, isProcessing }: OutfitPageProps) {
               onClick={() => handleOutfitSwitch('iaa')}
               className={`flex cursor-pointer items-center justify-center gap-2 border px-5 py-4 transition-colors ${
                 outfitId === 'iaa'
-                  ? 'border-[#c9a95c] bg-[#c9a95c] text-[#060b19]'
-                  : 'border-[#c9a95c]/30 bg-[#0a1530] text-[#e9edf7] hover:border-[#c9a95c]/70 hover:bg-[#0e1d40]'
+                  ? 'border-[#f97316] bg-[#f97316] text-[#050505]'
+                  : 'border-[#f97316]/30 bg-[#0d0d12] text-[#f4f4f5] hover:border-[#f97316]/75 hover:bg-[#15151c]'
               }`}
             >
               <Eye className="h-4 w-4" />
@@ -108,8 +107,8 @@ export function OutfitPage({ processedUrls, isProcessing }: OutfitPageProps) {
                   onClick={() => setAngleIndex(idx)}
                   className={`group flex cursor-pointer flex-col items-center border p-2 transition-colors ${
                     isActive
-                      ? 'border-[#c9a95c] bg-[#13244e]'
-                      : 'border-white/10 bg-[#0a1530] hover:border-[#c9a95c]/50'
+                      ? 'border-[#f97316] bg-[#1a110b]'
+                      : 'border-white/10 bg-[#0d0d12] hover:border-[#f97316]/50'
                   }`}
                 >
                   <div className="flex h-20 w-full items-center justify-center overflow-hidden">
@@ -122,7 +121,7 @@ export function OutfitPage({ processedUrls, isProcessing }: OutfitPageProps) {
                   </div>
                   <span
                     className={`mt-1.5 text-[11px] font-semibold whitespace-nowrap ${
-                      isActive ? 'text-[#c9a95c]' : 'text-[#93a3c4]'
+                      isActive ? 'text-[#f97316]' : 'text-[#a1a1aa]'
                     }`}
                   >
                     {angle.shortLabel}

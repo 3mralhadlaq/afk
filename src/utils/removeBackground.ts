@@ -109,17 +109,93 @@ export async function removeWhiteBackground(src: string): Promise<string> {
           return pixels;
         };
 
-        // 1. Seed BFS from outer borders
-        for (let x = 0; x < w; x++) {
-          const topIdx = x;
+        // 0. Strip stray dark/black border lines along outer 10px edges (e.g. scan/crop borders)
+        const edgeScan = Math.min(10, Math.floor(Math.min(w, h) / 10));
+        const isDarkBorderPixel = (idx: number): boolean => {
+          const p = idx * 4;
+          const r = data[p];
+          const g = data[p + 1];
+          const b = data[p + 2];
+          const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+          const lum = (r + g + b) / 3;
+          return lum <= 75 && chroma <= 16;
+        };
+
+        let leftStart = 0;
+        for (let x = 0; x < edgeScan; x++) {
+          let dark = 0;
+          for (let y = 0; y < h; y++) if (isDarkBorderPixel(y * w + x)) dark++;
+          if (dark >= h * 0.85) {
+            for (let y = 0; y < h; y++) {
+              const idx = y * w + x;
+              isBackground[idx] = 1;
+              visited[idx] = 1;
+            }
+            leftStart = x + 1;
+          } else {
+            break;
+          }
+        }
+
+        let rightEnd = w - 1;
+        for (let x = w - 1; x >= w - edgeScan; x--) {
+          let dark = 0;
+          for (let y = 0; y < h; y++) if (isDarkBorderPixel(y * w + x)) dark++;
+          if (dark >= h * 0.85) {
+            for (let y = 0; y < h; y++) {
+              const idx = y * w + x;
+              isBackground[idx] = 1;
+              visited[idx] = 1;
+            }
+            rightEnd = x - 1;
+          } else {
+            break;
+          }
+        }
+
+        let topStart = 0;
+        for (let y = 0; y < edgeScan; y++) {
+          let dark = 0;
+          for (let x = 0; x < w; x++) if (isDarkBorderPixel(y * w + x)) dark++;
+          if (dark >= w * 0.85) {
+            for (let x = 0; x < w; x++) {
+              const idx = y * w + x;
+              isBackground[idx] = 1;
+              visited[idx] = 1;
+            }
+            topStart = y + 1;
+          } else {
+            break;
+          }
+        }
+
+        let botEnd = h - 1;
+        for (let y = h - 1; y >= h - edgeScan; y--) {
+          let dark = 0;
+          for (let x = 0; x < w; x++) if (isDarkBorderPixel(y * w + x)) dark++;
+          if (dark >= w * 0.85) {
+            for (let x = 0; x < w; x++) {
+              const idx = y * w + x;
+              isBackground[idx] = 1;
+              visited[idx] = 1;
+            }
+            botEnd = y - 1;
+          } else {
+            break;
+          }
+        }
+
+        // 1. Seed BFS from outer borders (inside any stripped dark borders)
+        for (let x = leftStart; x <= rightEnd; x++) {
+          const topIdx = topStart * w + x;
           if (!visited[topIdx] && isBgCandidate(topIdx)) bfsComponent(topIdx, true);
-          const botIdx = (h - 1) * w + x;
+          const botIdx = botEnd * w + x;
           if (!visited[botIdx] && isBgCandidate(botIdx)) bfsComponent(botIdx, true);
         }
-        for (let y = 0; y < h; y++) {
-          const leftIdx = y * w;
+        for (let y = topStart; y <= botEnd; y++) {
+          const leftIdx = y * w + leftStart;
           if (!visited[leftIdx] && isBgCandidate(leftIdx)) bfsComponent(leftIdx, true);
-          const rightIdx = y * w + (w - 1);
+          const rightIdx = y * w + rightEnd;
           if (!visited[rightIdx] && isBgCandidate(rightIdx)) bfsComponent(rightIdx, true);
         }
 

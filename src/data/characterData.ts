@@ -69,8 +69,8 @@ export const OUTFITS: Record<OutfitId, OutfitDefinition> = {
         label: 'الجهة الأمامية',
         shortLabel: 'أمامي',
         degrees: 0,
-        src: '/src/assets/images/iaa_front_1797010048041.jpg',
-        description: 'الواجهة الأمامية الكاملة: قبعة IAA، اللثام، وشعار الصدر'
+        src: '/assets/aistudio/image_64ac8223.png',
+        description: 'الواجهة الأمامية الكاملة: قبعة IAA، السترة الجلدية السوداء، وشعار الصدر'
       },
       {
         id: 'iaa-quarter-front',
